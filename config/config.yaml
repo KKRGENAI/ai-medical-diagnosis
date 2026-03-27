@@ -1,0 +1,77 @@
+# ============================================================
+# AI-Powered Medical Diagnosis System - Configuration
+# KKR GenAI Innovations | https://kkrgenaiinnovations.com/
+# ============================================================
+
+# ---- Dataset Configuration ----
+dataset:
+  name: "chest_xray"           # Options: chest_xray, brain_mri
+  data_dir: "data/chest_xray"
+  image_size: 224               # Input image size (224x224)
+  num_classes: 2                # NORMAL vs PNEUMONIA (or TUMOR vs NO_TUMOR)
+  class_names:
+    - "NORMAL"
+    - "PNEUMONIA"
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+
+# ---- Model Configuration ----
+model:
+  architecture: "resnet50"      # Options: custom_cnn, resnet50, efficientnet_b0
+  pretrained: true              # Use ImageNet pretrained weights
+  dropout_rate: 0.5
+  freeze_backbone: false        # Fine-tune all layers
+
+# ---- Training Configuration ----
+training:
+  epochs: 20
+  batch_size: 32
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  optimizer: "adam"             # Options: adam, sgd, adamw
+  scheduler: "cosine"           # Options: step, cosine, plateau
+  early_stopping_patience: 5
+  save_best_model: true
+  model_save_path: "outputs/models/best_model.pth"
+
+# ---- Data Augmentation ----
+augmentation:
+  train:
+    horizontal_flip: true
+    vertical_flip: false
+    rotation_degrees: 15
+    brightness: 0.2
+    contrast: 0.2
+    normalize:
+      mean: [0.485, 0.456, 0.406]
+      std:  [0.229, 0.224, 0.225]
+  val:
+    normalize:
+      mean: [0.485, 0.456, 0.406]
+      std:  [0.229, 0.224, 0.225]
+
+# ---- Explainability (Grad-CAM) ----
+gradcam:
+  target_layer: "layer4"        # Layer to visualize (ResNet)
+  output_dir: "outputs/visualizations"
+  colormap: "jet"               # Heatmap colormap
+  alpha: 0.4                    # Overlay transparency
+
+# ---- Web Application ----
+app:
+  host: "0.0.0.0"
+  port: 5000
+  debug: false
+  upload_folder: "app/uploads"
+  max_file_size_mb: 10
+  allowed_extensions:
+    - "jpg"
+    - "jpeg"
+    - "png"
+    - "dcm"                     # DICOM medical format
+
+# ---- Logging ----
+logging:
+  level: "INFO"
+  log_file: "outputs/training.log"

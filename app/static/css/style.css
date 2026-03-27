@@ -1,0 +1,277 @@
+/* =====================================================
+   AI Medical Diagnosis System — Stylesheet
+   KKR GenAI Innovations | https://kkrgenaiinnovations.com/
+   ===================================================== */
+
+/* --- Variables --- */
+:root {
+  --primary:   #1e40af;   /* Deep blue */
+  --primary-light: #3b82f6;
+  --secondary: #10b981;   /* Green (healthy) */
+  --danger:    #ef4444;   /* Red (disease) */
+  --warning:   #f59e0b;
+  --bg:        #f0f4f8;
+  --card:      #ffffff;
+  --text:      #1f2937;
+  --muted:     #6b7280;
+  --border:    #e5e7eb;
+  --radius:    12px;
+  --shadow:    0 4px 24px rgba(0,0,0,0.08);
+}
+
+/* --- Reset & Base --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+a { color: var(--primary-light); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* --- Header --- */
+header {
+  background: linear-gradient(135deg, var(--primary) 0%, #1d4ed8 100%);
+  color: white;
+  padding: 1.2rem 2rem;
+  box-shadow: var(--shadow);
+}
+.header-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.logo-section { display: flex; align-items: center; gap: 1rem; }
+.logo-icon { font-size: 2.5rem; }
+.logo-section h1 { font-size: 1.5rem; font-weight: 700; margin: 0; }
+.tagline { font-size: 0.85rem; opacity: 0.85; margin: 0; }
+.company-info { text-align: right; }
+.company-link { color: #93c5fd; font-weight: 600; font-size: 1rem; }
+.social-links { display: flex; gap: 0.75rem; margin-top: 0.4rem; justify-content: flex-end; }
+.social-links a { color: white; opacity: 0.8; font-size: 1rem; transition: opacity 0.2s; }
+.social-links a:hover { opacity: 1; text-decoration: none; }
+
+/* --- Main --- */
+main {
+  flex: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  width: 100%;
+}
+
+/* --- Hero --- */
+.hero {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.hero h2 { font-size: 1.8rem; color: var(--primary); margin-bottom: 0.5rem; }
+.hero p { color: var(--muted); max-width: 600px; margin: 0 auto; }
+
+/* --- Buttons --- */
+.btn {
+  display: inline-block;
+  padding: 0.65rem 1.5rem;
+  border-radius: 8px;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
+.btn-secondary { background: white; color: var(--primary); border: 2px solid var(--primary); }
+.btn-secondary:hover { background: #eff6ff; }
+.btn-group { display: flex; gap: 0.75rem; justify-content: center; margin-top: 1rem; flex-wrap: wrap; }
+
+/* --- Upload Section --- */
+.upload-section { margin-bottom: 2rem; }
+.upload-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 2rem;
+}
+.drop-zone {
+  border: 2.5px dashed var(--primary-light);
+  border-radius: 10px;
+  padding: 3rem 2rem;
+  text-align: center;
+  background: #f8faff;
+  transition: background 0.2s;
+}
+.drop-zone.drag-over { background: #dbeafe; border-color: var(--primary); }
+.drop-icon { font-size: 3.5rem; margin-bottom: 0.75rem; }
+.drop-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.25rem; }
+.drop-subtext { color: var(--muted); margin: 0.5rem 0; }
+.drop-hint { color: var(--muted); font-size: 0.8rem; margin-top: 0.75rem; }
+
+.preview-container { text-align: center; }
+.preview-container img {
+  max-height: 320px;
+  max-width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+  margin-bottom: 0.75rem;
+}
+.filename { color: var(--muted); font-size: 0.85rem; margin-bottom: 0.5rem; }
+
+/* --- Loading --- */
+.loading-overlay {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+.spinner {
+  width: 56px; height: 56px;
+  border: 5px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 1rem;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* --- Results --- */
+.results-section { animation: fadeIn 0.4s ease-in; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; } }
+
+.results-section h2 {
+  font-size: 1.5rem;
+  color: var(--primary);
+  margin-bottom: 1.25rem;
+}
+
+/* Verdict banner */
+.verdict-banner {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 10px;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+.verdict-banner.normal   { background: #f0fdf4; border: 2px solid var(--secondary); }
+.verdict-banner.pneumonia{ background: #fef2f2; border: 2px solid var(--danger);   }
+.verdict-icon { font-size: 2.5rem; }
+.verdict-text h3 { font-size: 1.3rem; margin-bottom: 0.25rem; }
+.confidence-badge {
+  margin-left: auto;
+  font-size: 1.5rem;
+  font-weight: 700;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  background: rgba(0,0,0,0.07);
+}
+
+/* Probability bars */
+.prob-bars {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.prob-bars h4 { margin-bottom: 1rem; color: var(--muted); font-size: 0.9rem; text-transform: uppercase; }
+.prob-item { margin-bottom: 0.75rem; }
+.prob-label { display: flex; justify-content: space-between; margin-bottom: 0.3rem; font-size: 0.9rem; font-weight: 600; }
+.prob-bar-bg { height: 10px; background: var(--bg); border-radius: 5px; overflow: hidden; }
+.prob-bar-fill { height: 100%; border-radius: 5px; transition: width 0.8s ease; }
+.prob-bar-fill.normal    { background: var(--secondary); }
+.prob-bar-fill.pneumonia { background: var(--danger); }
+
+/* Image grid */
+.image-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+@media (max-width: 640px) { .image-grid { grid-template-columns: 1fr; } }
+.image-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+  text-align: center;
+}
+.image-card h4 { margin-bottom: 0.75rem; color: var(--text); font-size: 0.95rem; }
+.image-card img { width: 100%; border-radius: 8px; }
+.image-caption { color: var(--muted); font-size: 0.8rem; margin-top: 0.5rem; }
+
+/* Disclaimer */
+.disclaimer {
+  background: #fffbeb;
+  border: 1px solid var(--warning);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  font-size: 0.875rem;
+  color: #78350f;
+}
+
+/* --- Info section --- */
+.info-section { margin-top: 3rem; }
+.info-section h2 { font-size: 1.4rem; color: var(--primary); margin-bottom: 1.25rem; text-align: center; }
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+.step-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+  text-align: center;
+}
+.step-num {
+  width: 42px; height: 42px;
+  background: var(--primary);
+  color: white;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; font-weight: 700;
+  margin: 0 auto 0.75rem;
+}
+.step-card h4 { margin-bottom: 0.5rem; }
+.step-card p { color: var(--muted); font-size: 0.875rem; }
+
+/* --- Footer --- */
+footer {
+  background: var(--text);
+  color: #d1d5db;
+  padding: 2rem 1.5rem 1rem;
+  margin-top: auto;
+}
+.footer-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.footer-left { line-height: 1.8; }
+.footer-left a { color: #93c5fd; }
+.footer-right { display: flex; flex-direction: column; gap: 0.5rem; }
+.footer-right a { color: #9ca3af; font-size: 0.9rem; }
+.footer-right a:hover { color: white; }
+.footer-copy {
+  text-align: center;
+  color: #6b7280;
+  font-size: 0.8rem;
+  border-top: 1px solid #374151;
+  padding-top: 1rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}

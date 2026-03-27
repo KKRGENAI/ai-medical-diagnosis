@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+*.whl
+
+# Virtual environments
+venv/
+env/
+.venv/
+.env/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Data (too large for git — download via script)
+data/chest_xray/
+data/brain_mri/
+data/*.zip
+
+# Model weights (large binary files)
+outputs/models/*.pth
+outputs/models/*.pt
+outputs/models/*.h5
+
+# Uploads
+app/uploads/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Kaggle credentials (NEVER commit!)
+kaggle.json
+.kaggle/
+
+# Logs
+*.log
+outputs/training.log
+
+# Environment variables
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db

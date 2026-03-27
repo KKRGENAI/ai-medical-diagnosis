@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Medical Diagnosis | KKR GenAI Innovations</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+  <!-- ====== HEADER ====== -->
+  <header>
+    <div class="header-container">
+      <div class="logo-section">
+        <span class="logo-icon">🏥</span>
+        <div>
+          <h1>AI Medical Diagnosis System</h1>
+          <p class="tagline">Powered by Deep Learning &amp; Explainable AI</p>
+        </div>
+      </div>
+      <div class="company-info">
+        <a href="https://kkrgenaiinnovations.com/" target="_blank" class="company-link">
+          KKR GenAI Innovations
+        </a>
+        <div class="social-links">
+          <a href="https://x.com/kkr_genai_" target="_blank" title="Twitter/X">𝕏</a>
+          <a href="https://www.facebook.com/kkrgenaiinnovations" target="_blank" title="Facebook">📘</a>
+          <a href="https://www.instagram.com/kkrgenaiinnovations/" target="_blank" title="Instagram">📸</a>
+          <a href="https://www.linkedin.com/company/kkr-genai-innovations/about/" target="_blank" title="LinkedIn">💼</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====== MAIN ====== -->
+  <main>
+
+    <!-- Hero -->
+    <section class="hero">
+      <h2>Upload a Chest X-Ray or Brain MRI</h2>
+      <p>
+        Our AI model analyses your medical image in seconds and highlights
+        the regions of concern using <strong>Grad-CAM</strong> — making the
+        decision transparent and explainable.
+      </p>
+    </section>
+
+    <!-- Upload card -->
+    <section class="upload-section">
+      <div class="upload-card" id="uploadCard">
+        <div class="drop-zone" id="dropZone">
+          <div class="drop-icon">🩻</div>
+          <p class="drop-text">Drag &amp; drop your X-ray / MRI here</p>
+          <p class="drop-subtext">or</p>
+          <label class="btn btn-primary" for="fileInput">Browse Files</label>
+          <input type="file" id="fileInput" accept="image/*" hidden />
+          <p class="drop-hint">Supported: JPG, JPEG, PNG (max 10 MB)</p>
+        </div>
+
+        <!-- Preview before upload -->
+        <div class="preview-container" id="previewContainer" style="display:none;">
+          <img id="previewImage" src="" alt="Selected image" />
+          <p id="previewFilename" class="filename"></p>
+          <div class="btn-group">
+            <button class="btn btn-primary" id="analyseBtn" onclick="analyseImage()">
+              🔬 Analyse Image
+            </button>
+            <button class="btn btn-secondary" id="clearBtn" onclick="clearImage()">
+              ✕ Clear
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Loading spinner -->
+    <div class="loading-overlay" id="loadingOverlay" style="display:none;">
+      <div class="spinner"></div>
+      <p>Analysing your image with AI...</p>
+    </div>
+
+    <!-- Results section -->
+    <section class="results-section" id="resultsSection" style="display:none;">
+      <h2>Diagnosis Results</h2>
+
+      <!-- Verdict banner -->
+      <div class="verdict-banner" id="verdictBanner">
+        <div class="verdict-icon" id="verdictIcon"></div>
+        <div class="verdict-text">
+          <h3 id="verdictTitle"></h3>
+          <p id="verdictSubtitle"></p>
+        </div>
+        <div class="confidence-badge" id="confidenceBadge"></div>
+      </div>
+
+      <!-- Probability bars -->
+      <div class="prob-bars" id="probBars"></div>
+
+      <!-- Image comparison -->
+      <div class="image-grid">
+        <div class="image-card">
+          <h4>Original Image</h4>
+          <img id="originalImg" src="" alt="Original" />
+        </div>
+        <div class="image-card">
+          <h4>Grad-CAM Heatmap Overlay</h4>
+          <img id="gradcamImg" src="" alt="Grad-CAM" />
+          <p class="image-caption">
+            🔴 Red = High attention &nbsp;|&nbsp; 🔵 Blue = Low attention
+          </p>
+        </div>
+      </div>
+
+      <!-- Disclaimer -->
+      <div class="disclaimer">
+        ⚠️ <strong>Medical Disclaimer:</strong> This AI tool is intended to
+        <em>assist</em> qualified medical professionals, not replace them.
+        Always consult a doctor for medical decisions. This is an educational
+        project by KKR GenAI Innovations.
+      </div>
+
+      <button class="btn btn-secondary" onclick="clearImage()" style="margin-top:1rem;">
+        ← Analyse Another Image
+      </button>
+    </section>
+
+    <!-- How it works -->
+    <section class="info-section">
+      <h2>How It Works</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h4>Upload Image</h4>
+          <p>Upload a chest X-ray (JPG/PNG). The image is securely processed on the server.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h4>CNN Analysis</h4>
+          <p>A ResNet50 trained on 5,856 X-rays extracts patterns invisible to the human eye.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h4>Grad-CAM XAI</h4>
+          <p>Gradient-weighted Class Activation Mapping highlights the regions that influenced the prediction.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h4>Diagnosis Report</h4>
+          <p>Receive: predicted class, confidence %, and heatmap to support clinical decisions.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ====== FOOTER ====== -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-left">
+        <strong>KKR GenAI Innovations</strong><br />
+        AI-Powered solutions &amp; training programs<br />
+        <a href="mailto:info@kkrgenaiinnovations.com">info@kkrgenaiinnovations.com</a>
+      </div>
+      <div class="footer-right">
+        <a href="https://kkrgenaiinnovations.com/" target="_blank">Website</a>
+        <a href="https://www.linkedin.com/company/kkr-genai-innovations/about/" target="_blank">LinkedIn</a>
+        <a href="https://www.instagram.com/kkrgenaiinnovations/" target="_blank">Instagram</a>
+        <a href="https://x.com/kkr_genai_" target="_blank">Twitter/X</a>
+        <a href="https://www.facebook.com/kkrgenaiinnovations" target="_blank">Facebook</a>
+      </div>
+    </div>
+    <p class="footer-copy">© 2025 KKR GenAI Innovations. Educational AI Project.</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
